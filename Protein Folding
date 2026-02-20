@@ -1,0 +1,49 @@
+import random
+import matplotlib.pyplot as plt
+
+# ---------------------------------
+# Generate random amino acid chain
+# H = Hydrophobic
+# P = Hydrophilic
+# ---------------------------------
+
+def generate_chain(length=30):
+    return [random.choice(['H', 'P']) for _ in range(length)]
+
+# ---------------------------------
+# Simulate hydrophobic collapse
+# ---------------------------------
+
+def fold_chain(chain):
+    hydrophobic = [aa for aa in chain if aa == 'H']
+    hydrophilic = [aa for aa in chain if aa == 'P']
+    
+    # Hydrophobic cluster in middle
+    folded = hydrophilic[:len(hydrophilic)//2] + hydrophobic + hydrophilic[len(hydrophilic)//2:]
+    
+    return folded
+
+# ---------------------------------
+# Visualize chain
+# ---------------------------------
+
+def visualize_chain(chain, title):
+    colors = ['red' if aa == 'H' else 'blue' for aa in chain]
+    y = [1] * len(chain)
+    
+    plt.figure()
+    plt.scatter(range(len(chain)), y, c=colors)
+    plt.yticks([])
+    plt.title(title)
+    plt.xlabel("Amino Acid Position")
+    plt.show()
+
+# ---------------------------------
+# Run Simulation
+# ---------------------------------
+
+original_chain = generate_chain(40)
+folded_chain = fold_chain(original_chain)
+
+visualize_chain(original_chain, "Original Amino Acid Chain")
+visualize_chain(folded_chain, "Folded Chain (Hydrophobic Collapse)")
